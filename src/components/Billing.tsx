@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useState } from "react";
-
+import { useReactToPrint } from "react-to-print";
+import { useRef } from "react";
 import { useAppDispatch } from "../Hooks/useAppDispatch";
 
 import { useAppSelector } from "../Hooks/useAppSelector";
@@ -41,7 +42,7 @@ const newLineItem = (): InvoiceLineItem => ({
 
 const Billing = () => {
   const dispatch = useAppDispatch();
-
+  const invoiceRef = useRef<HTMLDivElement>(null);
   const {
     list: orders,
 
@@ -154,7 +155,10 @@ const total = selectedOrder?.amount ?? 0;
 
     0,
   );
-
+  const handlePrint = useReactToPrint({
+    contentRef: invoiceRef,
+    documentTitle: invoiceNumber ?? "Invoice",
+  });
   return (
     <div className="w-full h-full flex flex-col md:flex-row gap-4 bg-[#f4f6fb] p-4">
       {/* LEFT: Invoice Generator */}
@@ -185,14 +189,13 @@ const total = selectedOrder?.amount ?? 0;
                 </p>
               </div>
 
-              <div className="flex items-center gap-2">
-                <button
-                  onClick={() => dispatch(clearInvoiceStatus())}
-                  className="px-4 py-2 rounded-lg border border-gray-200 bg-white text-sm"
-                >
-                  Save Draft
-                </button>
-
+              <div className="flex items-center gap-2 no-print">
+                 <button
+                    onClick={handlePrint}
+                    className="px-4 py-2 rounded-lg border border-gray-300 bg-white hover:bg-gray-100"
+                  >
+                    Print Invoice
+                  </button>
                 <button
                   onClick={handleIssueInvoice}
                   disabled={invoiceSaving}
@@ -203,7 +206,10 @@ const total = selectedOrder?.amount ?? 0;
               </div>
             </div>
 
-            <div className="mt-5 border border-gray-200 rounded-lg bg-white p-5">
+            <div
+              ref={invoiceRef}
+              className="mt-5 border border-gray-200 rounded-lg bg-white p-5"
+            >
               {/* Header */}
 
               <div className="flex flex-col sm:flex-row sm:justify-between gap-6">
@@ -315,7 +321,7 @@ const total = selectedOrder?.amount ?? 0;
                   onClick={() =>
                     setLineItems((items) => [...items, newLineItem()])
                   }
-                  className="mt-3 text-[#3b5bfd]"
+                  className="mt-3 text-[#3b5bfd] no-print"
                 >
                   + Add Line Item
                 </button>
