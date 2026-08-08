@@ -1,19 +1,6 @@
-// features/orders/ordersSlice.ts
-//
-// Drop this into your existing Redux store (e.g. store/slices/ordersSlice.ts)
-// and add `orders: ordersReducer` to your root reducer.
-//
-// It assumes a backend with two REST routes backed by MongoDB:
-//   GET  /api/orders          -> Order[]            (reads the "orders" collection)
-//   POST /api/invoices        -> InvoicePayload      (writes to the "invoices" collection)
-//
-// Adjust the URLs/field names to match your actual API once it's built —
-// everything else (loading/error state, selectors, the component) will keep working.
-
 import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
 import type { PayloadAction } from "@reduxjs/toolkit";
 import { sampleOrders } from "../../Data/SampleOrders";
-// ---------- Types (mirror your MongoDB documents) ----------
 
 export interface OrderItem {
   productId: string;
